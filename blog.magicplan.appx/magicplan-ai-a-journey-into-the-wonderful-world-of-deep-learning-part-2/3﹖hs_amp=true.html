@@ -1,0 +1,269 @@
+<!doctype html>
+<html amp lang="en" >
+  <head>
+    <meta charset="utf-8">
+    <title>Iterating on data and model to reach acceptable performance</title>
+    <link rel="canonical" href="3.html" />
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+
+    <meta name="author" content="Pierre Pontevia">
+
+    <meta name="description" content="It is one thing to have a workable data model prototype showing the potential of the approach, it is another thing to get it ready for production.">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+    <meta name="generator" content="HubSpot">
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "magicplan-AI, a journey into the wonderful world of Deep Learning (Part 2/3)",
+        "datePublished": "2018-08-28T16:00:00Z",
+        "dateModified": "2022-08-10T12:51:21.595Z",
+        "mainEntityOfPage": "https://blog.magicplan.app/magicplan-ai-a-journey-into-the-wonderful-world-of-deep-learning-part-2/3",
+        "author": {
+          "@type": "Person",
+          "name": "Pierre Pontevia"
+        },
+        "image": {
+         "@type": "ImageObject",
+        
+          
+          "width": 943,
+          
+          
+          "height": 560,
+          
+          "url": "https://cdn2.hubspot.net/hubfs/6852598/object-detection.jpg"
+        
+        },
+        "publisher" : {
+          "@type": "Organization",
+          "logo": {
+            "@type": "ImageObject",
+            
+            "url": "/hs/hsstatic/content_shared_assets/static-1.4092/img/default-amp-logo.png",
+            "width": 60,
+            "height": 60
+            
+          },
+          "name": "Blog | magicplan"
+        }
+      }
+    </script>
+    <script async custom-element="amp-analytics" src="../../cdn.ampproject.org/v0/amp-analytics-0.1.js"></script><script async custom-element="amp-youtube" src="../../cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>
+    <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
+    <noscript>
+      <style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style>
+    </noscript>
+  <style amp-custom>body {
+        color: #404040;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .hs-page-width-normal {
+        box-sizing: content-box;
+        margin: 0 auto;
+        padding: 0 5vw 5vw;
+      }
+
+      .info {
+        font-size: 14px
+      }
+
+      h1 {
+        color: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 26px;
+        line-height: 1.5;
+        font-weight: 600;
+      }
+
+      h1 a {
+        color: #404040;
+      }
+
+      h2 {
+        color: #404040;
+        font-size: 22px;
+        line-height: 38px;
+      }
+
+      a {
+        color: #416bb3;
+        text-decoration: none;
+      }
+
+      .logo-header-text {
+        color: #1e1e1e;
+        font-size: 36px;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        line-height: 2.0;
+        font-weight: bold;
+        vertical-align: text-bottom;
+      }
+
+      .hs-page-width-normal {
+        padding: 5vw;
+      }
+
+      .iframe-placeholder {
+        background-color: #bbb;
+      }
+
+      .header-banner {
+        padding: 3vw 1vw;
+        border-color: #dcdcdc;
+        border-bottom-style: solid;
+        border-bottom-width: thin;
+        background-color: #ffffff;
+        color: #1e1e1e;
+        text-align: center;
+      }
+
+      .full-link {
+        text-align: center;
+      }
+
+      .full-link a {
+        border: 1px solid #dcdcdc;
+        background-color: transparent;
+        color: #416bb3;
+        cursor: pointer;
+        display: block;
+        font-size: 14px;
+        line-height: 18px;
+        margin: 0 auto;
+        max-width: 200px;
+        padding: 11px 16px;
+        text-decoration: none;
+        width: 50%;
+      }
+
+    </style>
+    <script async src="../../cdn.ampproject.org/v0.js"></script>
+  </head>
+  <body>
+    <div class="row-fluid">
+      <div class="header-banner">
+        <a class="blog-link" href="../index.html">
+        
+          <span class="logo-header-text">Blog | magicplan</span>
+         </a>
+      </div>  
+      <div class="hs-page-width-normal">
+        <div class="post-header">
+          <h1><a href="3.html">Iterating on data and model to reach acceptable performance</a></h1>
+        </div>
+        <div class="info">
+          <span> Written by <a class="author-link" href="../author/pierre-pontevia.html">Pierre Pontevia</a> | Aug 28, 2018 </span>
+        </div>
+        <div class="blog-section">
+          <span><p>In part 1, we saw how today’s Deep Learning tools and data ecosystems make it easy to have an early prototype to assess the feasibility of a common Deep Learning task.&nbsp;That said, it is one thing to have a workable prototype showing the potential of the approach, it is another thing to reach a reliable enough level of detection to allow the feature to be put in the hands of millions of users.</p>
+<span><br>Iterating on data and model to reach acceptable performance</span>
+<p>As shown in this video, the objective of magicplan-AI is to let the user add a door or a window on a given wall, both at the correct position and with the correct size by simply taking a picture of the object while capturing the room.</p>
+<div class="hs-responsive-embed-wrapper hs-responsive-embed">
+<div class="hs-responsive-embed-inner-wrapper"><amp-youtube class="hs-responsive-embed-iframe hs-fullwidth-embed" width="480" height="270" data-videoid="UgBFa6IMW60" layout="responsive"></amp-youtube></div>
+</div>
+<p>This capture needs to be reliable in terms of location and size and real-time to avoid downgrading the quality of the already in-production room capture.</p>
+<p>By reliable, we mean several things:</p>
+<ul>
+<li>ability to detect the existence of a door or a window on a picture,</li>
+<li>ability to classify correctly as window or door the detected object,</li>
+<li>ability to provide an accurate bounding box for the detected object.</li>
+</ul>
+<h2>Introducing relevant performance metrics</h2>
+<p>To measure the performance of such a system, we use a <a href="https://en.wikipedia.org/wiki/F1_score" rel="noopener" target="_blank">metrics called F1</a> , that “summarises” in one single value the combination of most of above requirements (important factors such as true positive, false positive and false negative).</p>
+<p>Note: there are other metrics like the mAP (<a href="https://medium.com/@jonathan_hui/map-mean-average-precision-for-object-detection-45c121a31173" rel="noopener" target="_blank">mean Average Precision</a>) that are more complete, but for the sake of simplicity, I will stick to F1 in this story.&nbsp;It is important to understand that, depending on the usage scenario for a given object detector, errors of different nature can have very dissimilar impact.</p>
+<p>A powerful illustration of this is a cancer cell detector, for which the impact of not detecting a real cancerous cell has catastrophic consequences compared to the impact of wrongly classifying a sane one.</p>
+<p>The same asymmetry exists in magicplan capture scenario:</p>
+<ul>
+<li>wrongly classifying a correctly detected and framed window as a door is easy to correct by the user with the proper UI (one click operation),</li>
+<li>on the opposite, poorly adjusting bounding box of a correctly detected and classified window will oblige the user to switch to edition mode and input the correct measurement obtained by alternate means (very time consuming and disruptive).</li>
+</ul>
+<p>This asymmetry in the cost of object detection errors needs to be reflected in the used metrics by handling specifically each error type.&nbsp;Once the metrics are defined, we can rely on a quantitative approach to evaluate the different iterations of our object detector:</p>
+<ul>
+<li>our POC “SSD Inception V2” model trained with ImageNet database had a F1 score of 0.62,</li>
+<li>qualitatively, the POC model was failing to detect some types of doors and lacked accuracy in the bounding box.</li>
+</ul>
+<p>Three methods have been used to improve the F1 score:</p>
+<ul>
+<li>improving / augmenting the training dataset, playing with</li>
+<li>the loss function,</li>
+<li>exploring different architectures.</li>
+</ul>
+<h2>Improving / augmenting the training dataset</h2>
+<p>In the world of Deep Learning, data is key and there are a lot of identified techniques to improve the training database.&nbsp;The first one is obviously to increase the size of the training dataset by adding more images or data augmentation techniques.&nbsp;But surprisingly, for us, the most significant improvement came from cleaning the annotated ImageNet database.</p>
+<p>There are several reasons to that:</p>
+<p>1. not all images with doors or windows are relevant to magicplan interiors scenario use cases — we call this a <strong>domain shift issue</strong>,</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/ai-door.png?width=500&amp;name=ai-door.png" alt="ai-door" width="500.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/ai-door.png?width=250&amp;name=ai-door.png 250w, https://blog.magicplan.app/hs-fs/hubfs/ai-door.png?width=500&amp;name=ai-door.png 500w, https://blog.magicplan.app/hs-fs/hubfs/ai-door.png?width=750&amp;name=ai-door.png 750w, https://blog.magicplan.app/hs-fs/hubfs/ai-door.png?width=1000&amp;name=ai-door.png 1000w, https://blog.magicplan.app/hs-fs/hubfs/ai-door.png?width=1250&amp;name=ai-door.png 1250w, https://blog.magicplan.app/hs-fs/hubfs/ai-door.png?width=1500&amp;name=ai-door.png 1500w" height="372.0" layout="responsive"></amp-img><br><span>Not the type of door we are interested in!</span></p>
+<p>2. door and windows are generic words that you can find in situations that have nothing to do with a house interior — we call this a semantic shift issue,</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/plane.jpg?width=500&amp;name=plane.jpg" alt="plane" width="500.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/plane.jpg?width=250&amp;name=plane.jpg 250w, https://blog.magicplan.app/hs-fs/hubfs/plane.jpg?width=500&amp;name=plane.jpg 500w, https://blog.magicplan.app/hs-fs/hubfs/plane.jpg?width=750&amp;name=plane.jpg 750w, https://blog.magicplan.app/hs-fs/hubfs/plane.jpg?width=1000&amp;name=plane.jpg 1000w, https://blog.magicplan.app/hs-fs/hubfs/plane.jpg?width=1250&amp;name=plane.jpg 1250w, https://blog.magicplan.app/hs-fs/hubfs/plane.jpg?width=1500&amp;name=plane.jpg 1500w" height="253.0" layout="responsive"></amp-img><br><span>A plane window is not a house window!</span></p>
+<p>3. crowd-sourcing annotation has its limits and mistakes can be included in the annotation — we call this a mis-annotation issue,</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/bathtub.jpg?width=375&amp;name=bathtub.jpg" alt="bathtub" width="375.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/bathtub.jpg?width=188&amp;name=bathtub.jpg 188w, https://blog.magicplan.app/hs-fs/hubfs/bathtub.jpg?width=375&amp;name=bathtub.jpg 375w, https://blog.magicplan.app/hs-fs/hubfs/bathtub.jpg?width=563&amp;name=bathtub.jpg 563w, https://blog.magicplan.app/hs-fs/hubfs/bathtub.jpg?width=750&amp;name=bathtub.jpg 750w, https://blog.magicplan.app/hs-fs/hubfs/bathtub.jpg?width=938&amp;name=bathtub.jpg 938w, https://blog.magicplan.app/hs-fs/hubfs/bathtub.jpg?width=1125&amp;name=bathtub.jpg 1125w" height="500.0" layout="responsive"></amp-img><br><span>Wrong annotation!</span></p>
+<p>4. while it is ok to annotate only one window in a picture containing several windows for a classification task, it is not ok to forget to annotate visible windows for an object detection task — we would call this a partial-annotation issue,</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/church.jpg?width=500&amp;name=church.jpg" alt="church" width="500.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/church.jpg?width=250&amp;name=church.jpg 250w, https://blog.magicplan.app/hs-fs/hubfs/church.jpg?width=500&amp;name=church.jpg 500w, https://blog.magicplan.app/hs-fs/hubfs/church.jpg?width=750&amp;name=church.jpg 750w, https://blog.magicplan.app/hs-fs/hubfs/church.jpg?width=1000&amp;name=church.jpg 1000w, https://blog.magicplan.app/hs-fs/hubfs/church.jpg?width=1250&amp;name=church.jpg 1250w, https://blog.magicplan.app/hs-fs/hubfs/church.jpg?width=1500&amp;name=church.jpg 1500w" height="375.0" layout="responsive"></amp-img><br><span>Somebody forgot to annotate the windows!</span></p>
+<p>5. we realized that doors when shot open can be problematic for magicplan-AI as we actually are looking for the door frame, not the mobile part — we call this a task annotation shift issue.</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/attic.jpg?width=332&amp;name=attic.jpg" alt="attic" width="332.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/attic.jpg?width=166&amp;name=attic.jpg 166w, https://blog.magicplan.app/hs-fs/hubfs/attic.jpg?width=332&amp;name=attic.jpg 332w, https://blog.magicplan.app/hs-fs/hubfs/attic.jpg?width=498&amp;name=attic.jpg 498w, https://blog.magicplan.app/hs-fs/hubfs/attic.jpg?width=664&amp;name=attic.jpg 664w, https://blog.magicplan.app/hs-fs/hubfs/attic.jpg?width=830&amp;name=attic.jpg 830w, https://blog.magicplan.app/hs-fs/hubfs/attic.jpg?width=996&amp;name=attic.jpg 996w" height="500.0" layout="responsive"></amp-img><br><span>Not the part of the door we want to detect!</span></p>
+<p>For each type of issue, a fix was identified and applied.</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/issue-fixing.jpg?width=2000&amp;name=issue-fixing.jpg" alt="issue-fixing" width="2000.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/issue-fixing.jpg?width=1000&amp;name=issue-fixing.jpg 1000w, https://blog.magicplan.app/hs-fs/hubfs/issue-fixing.jpg?width=2000&amp;name=issue-fixing.jpg 2000w, https://blog.magicplan.app/hs-fs/hubfs/issue-fixing.jpg?width=3000&amp;name=issue-fixing.jpg 3000w, https://blog.magicplan.app/hs-fs/hubfs/issue-fixing.jpg?width=4000&amp;name=issue-fixing.jpg 4000w, https://blog.magicplan.app/hs-fs/hubfs/issue-fixing.jpg?width=5000&amp;name=issue-fixing.jpg 5000w, https://blog.magicplan.app/hs-fs/hubfs/issue-fixing.jpg?width=6000&amp;name=issue-fixing.jpg 6000w" height="462.0" layout="responsive"></amp-img><br><span>Training set issues and fixes</span></p>
+<p>Revisiting the training dataset and removing, re-annotating or re-weighting images, improved F1 score by more than 23%, reaching an interesting 0.85.</p>
+<h2>Playing with the loss function</h2>
+<p>Training correctly a model in Deep Learning is as much about the right dataset as it is about the right correction when an error is found during the training.</p>
+<p>Fortunately for us, a large literature is available on identifying the right Loss function to use. Even better, on the particular case of Object detection, <a href="https://research.fb.com/facebook-open-sources-detectron/" rel="noopener" target="_blank">Facebook Detectron project</a> identified some key improvement in the way of applying the right Loss function, called Focus Loss, that were very easy to implement for us.</p>
+<p>As a result, combining the training database quality improvement with the introduction of a better fitted loss function, we were able to significantly improve the F1 score as illustrated below.</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/f1-score.jpg?width=713&amp;name=f1-score.jpg" alt="f1-score" width="713.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/f1-score.jpg?width=357&amp;name=f1-score.jpg 357w, https://blog.magicplan.app/hs-fs/hubfs/f1-score.jpg?width=713&amp;name=f1-score.jpg 713w, https://blog.magicplan.app/hs-fs/hubfs/f1-score.jpg?width=1070&amp;name=f1-score.jpg 1070w, https://blog.magicplan.app/hs-fs/hubfs/f1-score.jpg?width=1426&amp;name=f1-score.jpg 1426w, https://blog.magicplan.app/hs-fs/hubfs/f1-score.jpg?width=1783&amp;name=f1-score.jpg 1783w, https://blog.magicplan.app/hs-fs/hubfs/f1-score.jpg?width=2139&amp;name=f1-score.jpg 2139w" height="252.0" layout="responsive"></amp-img><br><span>F1 score evolution according to Training set fixes</span></p>
+<h2>Exploring different architectures</h2>
+<p>Academic research has been quite active in the Object Detection field and several architectures are available for Deep Learning for Object Detection.&nbsp;They can be grouped along two axes:</p>
+<h3><strong>A — the type of feature extractor that processes the input image:</strong></h3>
+<ul>
+<li>Multiple architectures from lite (MobileNet) to heavy (Inception, VGG, ResNet)…</li>
+<li>the bigger the feature extractor in terms of parameters, the better the descriptors but the more memory and time it takes to perform</li>
+</ul>
+<h3><strong>B — the number of steps to do the full detection:</strong></h3>
+<ul>
+<li>direct forward approach (YOLO, SSD) where one single network will detect the bounding boxes and classify them at the same time,</li>
+<li>two steps approach (Faster RCNN, R-FCN) where a first network detects potential rough bounding boxes candidates while the second performs classification and bounding boxes fine tuning.</li>
+</ul>
+<p>As expected, the more complex the architecture, the better the performance (see graphic below).</p>
+<p><span><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/object-detection.jpg?width=943&amp;name=object-detection.jpg" alt="object-detection" width="943.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/object-detection.jpg?width=472&amp;name=object-detection.jpg 472w, https://blog.magicplan.app/hs-fs/hubfs/object-detection.jpg?width=943&amp;name=object-detection.jpg 943w, https://blog.magicplan.app/hs-fs/hubfs/object-detection.jpg?width=1415&amp;name=object-detection.jpg 1415w, https://blog.magicplan.app/hs-fs/hubfs/object-detection.jpg?width=1886&amp;name=object-detection.jpg 1886w, https://blog.magicplan.app/hs-fs/hubfs/object-detection.jpg?width=2358&amp;name=object-detection.jpg 2358w, https://blog.magicplan.app/hs-fs/hubfs/object-detection.jpg?width=2829&amp;name=object-detection.jpg 2829w" height="560.0" layout="responsive"></amp-img></span><br><span>Object Detection Architectures and performances (COCO dataset) —  <a href="https://medium.com/@phelixlau/speed-accuracy-trade-offs-for-modern-convolutional-object-detectors-bbad4e4e0718">Source</a></span></p>
+<p>However, what we discovered quite early is that even for the inference task (the task of running the model to perform the object detection on an image — not the training task which requires much more resources), not all architectures fit the constraints of running on a mobile device.</p>
+<p>Two reasons to that:</p>
+<ul>
+<li>contrary to modern GPU boards with more than 10Gb of RAM, even the latest iPhone X has only 3Gb of RAM,</li>
+<li>real-time constraint means that we can’t afford an object recognition lasting more than 1.0 second without creating a really annoying lag in the user experience.</li>
+</ul>
+<p>Some architectures do not fit in memory on the device. Some other do BUT it takes several seconds to process one object detection, which is not acceptable in the magicplan real-time capture scenario.</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/evaluation.jpg?width=945&amp;name=evaluation.jpg" alt="evaluation" width="945.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/evaluation.jpg?width=473&amp;name=evaluation.jpg 473w, https://blog.magicplan.app/hs-fs/hubfs/evaluation.jpg?width=945&amp;name=evaluation.jpg 945w, https://blog.magicplan.app/hs-fs/hubfs/evaluation.jpg?width=1418&amp;name=evaluation.jpg 1418w, https://blog.magicplan.app/hs-fs/hubfs/evaluation.jpg?width=1890&amp;name=evaluation.jpg 1890w, https://blog.magicplan.app/hs-fs/hubfs/evaluation.jpg?width=2363&amp;name=evaluation.jpg 2363w, https://blog.magicplan.app/hs-fs/hubfs/evaluation.jpg?width=2835&amp;name=evaluation.jpg 2835w" height="387.0" layout="responsive"></amp-img><br><span>Evaluation of several architectures</span></p>
+<h2>Lessons learnt</h2>
+<p>Contrary to the first “quick &amp; easy” stage, being able to play with all the options in the “off the shelf” models requires several conditions:</p>
+<ul>
+<li>a good methodology to objectively measure the progress,</li>
+<li>a good understanding of what makes a good training convergence and what can break it,</li>
+<li>a good understanding of the underlying neural nets architecture and nodes,</li>
+</ul>
+<p>In our case, this could not have happened without the presence of two full time PhDs in artificial intelligence / deep learning in the team who master these challenges.</p>
+<h2>Coming next</h2>
+<p>At this point we have a best in class model doing a good job in object detection but too big to run on any modern smartphone.&nbsp;In last part, we will describe more in detail the work required to move from a PC based solution to a smartphone embedded one.</p><amp-analytics type="gtag"><script type="application/json">{
+  "vars": {
+    "gtag_id": "G-Z9HSFLLP25",
+      "config": {
+      "G-Z9HSFLLP25": {
+        "groups": "default"
+      }
+    }
+  }
+}</script></amp-analytics></span>
+        </div>
+        <div class="full-link">
+          <a href="3.html">View full post</a>
+        </div>
+      </div>
+    </div>
+    
+    <amp-pixel src="https://track.hubspot.com/__ptq.gif?cd=SCREEN_COLOR_DEPTH-bit&cs=DOCUMENT_CHARSET&ln=BROWSER_LANGUAGE&sd=AVAILABLE_SCREEN_WIDTHxAVAILABLE_SCREEN_HEIGHT&v=1.1&iaa=1&k=1&ccu=CANONICAL_URL&r=DOCUMENT_REFERRER&ct=blog-post&t=Iterating+on+data+and+model+to+reach+acceptable+performance&pi=28427907065&a=6852598&nc=true&cgi=24311918256&lvi=28427907065&pu=https%3A%2F%2Fblog.magicplan.app%2Fmagicplan-ai-a-journey-into-the-wonderful-world-of-deep-learning-part-2%2F3&lvc=en&vi=CLIENT_ID(hubspotutk)&ai=CLIENT_ID(amputk)">
+    </amp-pixel>
+    
+  </body>
+</html>

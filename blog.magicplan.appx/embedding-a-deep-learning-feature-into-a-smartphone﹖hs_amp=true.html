@@ -1,0 +1,346 @@
+<!doctype html>
+<html amp lang="en" >
+  <head>
+    <meta charset="utf-8">
+    <title>Embedding a deep learning feature into a smartphone</title>
+    <link rel="canonical" href="embedding-a-deep-learning-feature-into-a-smartphone.html" />
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+
+    <meta name="author" content="Pierre Pontevia">
+
+    <meta name="description" content="When embedding a deep learning model on a smartphone you have to deal with really limited hardware resources both in terms of memory and computing power.">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+    <meta name="generator" content="HubSpot">
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "magicplan-AI, a journey into the wonderful world of Deep Learning (Part 3/3)",
+        "datePublished": "2018-09-07T16:00:00Z",
+        "dateModified": "2023-04-04T06:51:51.259Z",
+        "mainEntityOfPage": "https://blog.magicplan.app/embedding-a-deep-learning-feature-into-a-smartphone",
+        "author": {
+          "@type": "Person",
+          "name": "Pierre Pontevia"
+        },
+        "image": {
+         "@type": "ImageObject",
+        
+          
+          "width": 1000,
+          
+          
+          "height": 563,
+          
+          "url": "https://cdn2.hubspot.net/hubfs/6852598/ai-student-teacher.jpg"
+        
+        },
+        "publisher" : {
+          "@type": "Organization",
+          "logo": {
+            "@type": "ImageObject",
+            
+            "url": "/hs/hsstatic/content_shared_assets/static-1.4092/img/default-amp-logo.png",
+            "width": 60,
+            "height": 60
+            
+          },
+          "name": "Blog | magicplan"
+        }
+      }
+    </script>
+    <script async custom-element="amp-analytics" src="../cdn.ampproject.org/v0/amp-analytics-0.1.js"></script><script async custom-element="amp-youtube" src="../cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>
+    <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
+    <noscript>
+      <style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style>
+    </noscript>
+  <style amp-custom>body {
+        color: #404040;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .hs-page-width-normal {
+        box-sizing: content-box;
+        margin: 0 auto;
+        padding: 0 5vw 5vw;
+      }
+
+      .info {
+        font-size: 14px
+      }
+
+      h1 {
+        color: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 26px;
+        line-height: 1.5;
+        font-weight: 600;
+      }
+
+      h1 a {
+        color: #404040;
+      }
+
+      h2 {
+        color: #404040;
+        font-size: 22px;
+        line-height: 38px;
+      }
+
+      a {
+        color: #416bb3;
+        text-decoration: none;
+      }
+
+      .logo-header-text {
+        color: #1e1e1e;
+        font-size: 36px;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        line-height: 2.0;
+        font-weight: bold;
+        vertical-align: text-bottom;
+      }
+
+      .hs-page-width-normal {
+        padding: 5vw;
+      }
+
+      .iframe-placeholder {
+        background-color: #bbb;
+      }
+
+      .header-banner {
+        padding: 3vw 1vw;
+        border-color: #dcdcdc;
+        border-bottom-style: solid;
+        border-bottom-width: thin;
+        background-color: #ffffff;
+        color: #1e1e1e;
+        text-align: center;
+      }
+
+      .full-link {
+        text-align: center;
+      }
+
+      .full-link a {
+        border: 1px solid #dcdcdc;
+        background-color: transparent;
+        color: #416bb3;
+        cursor: pointer;
+        display: block;
+        font-size: 14px;
+        line-height: 18px;
+        margin: 0 auto;
+        max-width: 200px;
+        padding: 11px 16px;
+        text-decoration: none;
+        width: 50%;
+      }
+
+    </style>
+    <script async src="../cdn.ampproject.org/v0.js"></script>
+  </head>
+  <body>
+    <div class="row-fluid">
+      <div class="header-banner">
+        <a class="blog-link" href="index.html">
+        
+          <span class="logo-header-text">Blog | magicplan</span>
+         </a>
+      </div>  
+      <div class="hs-page-width-normal">
+        <div class="post-header">
+          <h1><a href="embedding-a-deep-learning-feature-into-a-smartphone.html">Embedding a deep learning feature into a smartphone</a></h1>
+        </div>
+        <div class="info">
+          <span> Written by <a class="author-link" href="author/pierre-pontevia.html">Pierre Pontevia</a> | Sep 7, 2018 </span>
+        </div>
+        <div class="blog-section">
+          <span><p>In part 2, we showed how you could reach a good level detection accuracy on a Deep Learning model running on powerful GPU, when you have the right expertise on Deep Learning training.&nbsp;Unfortunately, this is not enough when you want to implement the feature on a smartphone and have to deal with really limited hardware resources both in terms of memory and computing power.</p>
+<span><br>Embedding the feature into a smartphone</span>
+<div class="elementor-element elementor-element-99f6bd9 elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>Previous work allowed to design and train a “good enough” door / window object detection model. However, even just for the inference part, this architecture can only run on powerful NVIDIA GPU. It is incompatible with the smartphone limited hardware resources, both in terms of memory requirements and processing time.&nbsp;This is a huge problem that kept us stuck for a while.</p>
+</div>
+</div>
+</div>
+<div class="elementor-element elementor-element-7010f29 elementor-widget elementor-widget-heading">
+<div class="elementor-widget-container">
+<h3>The remote approach</h3>
+</div>
+</div>
+<div class="elementor-element elementor-element-1e1b08b elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>At first, the contemplated solution was to offload the GPU computation on the cloud.</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/ai-remote-gpu.jpg?width=1000&amp;name=ai-remote-gpu.jpg" alt="ai remote gpu" width="1000.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/ai-remote-gpu.jpg?width=500&amp;name=ai-remote-gpu.jpg 500w, https://blog.magicplan.app/hs-fs/hubfs/ai-remote-gpu.jpg?width=1000&amp;name=ai-remote-gpu.jpg 1000w, https://blog.magicplan.app/hs-fs/hubfs/ai-remote-gpu.jpg?width=1500&amp;name=ai-remote-gpu.jpg 1500w, https://blog.magicplan.app/hs-fs/hubfs/ai-remote-gpu.jpg?width=2000&amp;name=ai-remote-gpu.jpg 2000w, https://blog.magicplan.app/hs-fs/hubfs/ai-remote-gpu.jpg?width=2500&amp;name=ai-remote-gpu.jpg 2500w, https://blog.magicplan.app/hs-fs/hubfs/ai-remote-gpu.jpg?width=3000&amp;name=ai-remote-gpu.jpg 3000w" height="424.0" layout="responsive"></amp-img><span>Remote GPU based&nbsp;solution</span></p>
+
+<div class="elementor-container elementor-column-gap-default">
+<div class="elementor-row">
+<div class="elementor-element elementor-element-6567193d elementor-column elementor-col-100 elementor-top-column">
+<div class="elementor-column-wrap  elementor-element-populated">
+<div class="elementor-widget-wrap">
+<div class="elementor-element elementor-element-30c2b2cc elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>The main advantage of this approach is that the server has the required GPU memory and computation power to run properly the model. So, this solution is available day one.</p>
+<p>However, 3 factors made this approach problematic:</p>
+<ol>
+<li>magicplan is designed to run both online and offline. Relying on an remote connection for windows / doors detection would change this paradigm,</li>
+<li>the upload and download durations create an unwanted and unpredictable lag that can be really annoying during the real-time capture session,</li>
+<li>there was an uncertainty in the cost of deploying GPU servers on the cloud in order to scale with the potential demand, once in production.</li>
+</ol>
+<p>Nevertheless, the approach was very useful to “simulate”, locally on a private network and in real capture conditions, the reliability of the model and validate that the user experience was acceptable. &nbsp;Eventually, the combination of 3 solutions allowed us to overcome this critical barrier:</p>
+<ol>
+<li>Applying quantising approach to reduce memory footprint through lowering floating precision,</li>
+<li>Applying the Teacher / Student approach to our model to “shrink” it to an acceptable memory size, while keeping the same detection accuracy,</li>
+<li>Moving part of the model from the TensorFlow standard framework to the Apple CoreML accelerated framework to optimise computing performance on the smartphone.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="elementor-element elementor-element-3976c9b7 elementor-widget elementor-widget-heading">
+<div class="elementor-widget-container">
+<h3>Applying quantising approach</h3>
+</div>
+</div>
+<div class="elementor-element elementor-element-247c2b61 elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>Quantisation is the idea of moving from floating point to integer arithmetic, thus saving in memory and computation time. This was a quick win as TensorFlow offers some tools to revisit a given model to perform quantisation very easily.</p>
+<p>More on the topic: <a href="https://arxiv.org/abs/1510.03009">Zhouhan Lin, Matthieu Courbariaux, Roland Memisevic, and Yoshua Bengio. Neural networks with few multiplications. CoRR, abs/1510.03009, 2015.</a></p>
+</div>
+</div>
+</div>
+<div class="elementor-element elementor-element-30a4c81 elementor-widget elementor-widget-heading">
+<div class="elementor-widget-container">
+<h3>Applying the Teacher / Student approach</h3>
+</div>
+</div>
+<div class="elementor-element elementor-element-156ee87 elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>We have to thank the <a href="https://mila.quebec/en">MILA laboratory</a> with whom we collaborated in an <a href="https://www.nrc-cnrc.gc.ca/eng/irap/index.html">IRAP</a> funded initiative as they recommended us this approach as a way of shrinking the model and it worked!&nbsp;It was key to have MILA expertise guiding us on this solution, a solution we would have most likely not considered otherwise.</p>
+<p>This advanced approach is quite fascinating. To make it short, it relies on the idea that small models are worse at generalising than large models during the training procedure. So, in order to have good training for a small model, it helps to have a large model “distilling” knowledge from its internal layers into some internal layers of the small model.</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/ai-student-teacher.jpg?width=1000&amp;name=ai-student-teacher.jpg" alt="ai-student-teacher" width="1000.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/ai-student-teacher.jpg?width=500&amp;name=ai-student-teacher.jpg 500w, https://blog.magicplan.app/hs-fs/hubfs/ai-student-teacher.jpg?width=1000&amp;name=ai-student-teacher.jpg 1000w, https://blog.magicplan.app/hs-fs/hubfs/ai-student-teacher.jpg?width=1500&amp;name=ai-student-teacher.jpg 1500w, https://blog.magicplan.app/hs-fs/hubfs/ai-student-teacher.jpg?width=2000&amp;name=ai-student-teacher.jpg 2000w, https://blog.magicplan.app/hs-fs/hubfs/ai-student-teacher.jpg?width=2500&amp;name=ai-student-teacher.jpg 2500w, https://blog.magicplan.app/hs-fs/hubfs/ai-student-teacher.jpg?width=3000&amp;name=ai-student-teacher.jpg 3000w" height="563.0" layout="responsive"></amp-img><br><span>Teacher — Student implementation</span></p>
+<p>More on the topic:</p>
+<ul>
+<li><a href="https://arxiv.org/abs/1503.02531">Geoffrey Hinton, Oriol Vinyals, and Jeff Dean. Distilling the knowledge in a neural network. In NIPS Workshop, 2014.</a></li>
+<li><a href="https://arxiv.org/abs/1412.6550">Adriana Romero, Nicolas Ballas, Samira Ebrahimi Kahou, Antoine Chassang, Carlo Gatta, and Yoshua Bengio.</a>&nbsp;Fitnets: Hints for thin deep nets. In ICLR, 2015.</li>
+</ul>
+<div class="elementor-element elementor-element-2dbf029 elementor-widget elementor-widget-heading">
+<div class="elementor-widget-container">
+<h3>Moving to Apple CoreML GPU accelerated framework</h3>
+</div>
+</div>
+<div class="elementor-element elementor-element-9f509c9 elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>While Deep Learning frameworks on PC with GPU acceleration are quite mature, this is not true when it comes to porting these frameworks to iOS or Android:</p>
+<ul>
+<li>Embedded versions of the main frameworks (like <a href="https://www.tensorflow.org/lite" rel="noopener">TensorFlow Mobile</a>) are still in their early stages and not taking full advantage of the smartphone HW.</li>
+<li>On the other end, there is <a href="https://developer.apple.com/documentation/coreml?language=objc">Apple CoreM</a>. CoreML is the official Apple Machine Learning framework for iOS, optimised for on-device performance. Unfortunately, nowadays, it only covers a limited subset of computation nodes implemented in TensorFlow.</li>
+<li>In addition, there is still no standard interoperability format allowing one to port easily a model from one framework to another up to the embedded implementation, even if initiatives like <a href="https://onnx.ai/">ONNX</a> or <a href="https://www.khronos.org/nnef">NNEF</a> are making their way.</li>
+</ul>
+<p>As a result, the only way to get the best on iOS is to manually refactor the full graph into several parts to easily port the relevant subgraph to CoreML.&nbsp;After all these operations, the resulting SSD model has the performance of the best R-CNN model validated on large GPU while occupying 14 MB and performing an inference in 250 ms on iPhone X. Quite an achievement!</p>
+</div>
+</div>
+</div>
+<div class="elementor-element elementor-element-12f0eac elementor-widget elementor-widget-heading">
+<div class="elementor-widget-container">
+<h2>Lessons learnt</h2>
+</div>
+</div>
+<div class="elementor-element elementor-element-1960003 elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>When it comes to embedding models in smartphones, the reality is that the embedded frameworks and interoperability tools are still in the early stages, in stark opposition with the experience we had with the POC on GPU powered PCs.</p>
+<p>In addition, advanced Deep Learning training techniques are required to obtain good results. You need a Deep Learning specialised team to deal with these advanced training procedures as well as playing with interoperability and complex acceleration codes.</p>
+<p>This is where a collaboration with top AI academic organisations can be decisive in choosing the right directions and options to reach the targets.</p>
+</div>
+</div>
+</div>
+<div class="elementor-element elementor-element-8d21107 elementor-widget elementor-widget-heading">
+<div class="elementor-widget-container">
+<h2>Conclusion</h2>
+</div>
+</div>
+<div class="elementor-element elementor-element-0b6c0ee elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>Our journey in Deep Learning has been an amazing but challenging experience.&nbsp;Truly, the 80 / 20 rule applies:</p>
+<ul>
+<li>it is easy to get some encouraging results thanks to the availability of mature prototyping tools and off-the-shelf models at start,</li>
+<li>when it comes to a real app, you are much more on your own for deploying the technology on a smartphone and dealing with advanced training techniques to produce smartphone constraints compatible models.</li>
+</ul>
+<p>We are now in the beta phase of magicplan-AI. That means that the feature is live on magicplan 7.2 for iOS!</p>
+<div class="hs-responsive-embed-wrapper hs-responsive-embed">
+<div class="hs-responsive-embed-inner-wrapper"><amp-youtube class="hs-responsive-embed-iframe hs-fullwidth-embed" width="480" height="270" data-videoid="UgBFa6IMW60" layout="responsive"></amp-youtube></div>
+</div>
+<p>&nbsp;</p>
+<div class="elementor-element elementor-element-62e0f6c elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<p class="elementor-text-editor elementor-clearfix"><span>The purpose of this beta is to improve the training set as well as to understand better the user experience and identify what works and what needs to be changed. </span><span>There is still some significant work to make it an official feature but we believe that eventually AI will become part of the core of magicplan, just like AR has been in magicplan for the last 5 years.</span></p>
+</div>
+</div>
+<div class="elementor-element elementor-element-c565dab elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>Whether it is through an extension of its uage (to electrical outlets or corner detection), or by implementing a continuous training approach to the models, Sensopia Research team has a lot of exciting Deep Learning work ahead!</p>
+<p>And to that end, <a href="https://www.linkedin.com/jobs/view/856086775/">we are hiring</a>!</p>
+</div>
+</div>
+</div>
+<div class="elementor-element elementor-element-0c28609 elementor-widget elementor-widget-heading">
+<div class="elementor-widget-container">
+<h3>Acknowledgments</h3>
+</div>
+</div>
+<div class="elementor-element elementor-element-6ef7f2b elementor-widget elementor-widget-text-editor">
+<div class="elementor-widget-container">
+<div class="elementor-text-editor elementor-clearfix">
+<p>I want to thank Jonathan Aigrain and Vahid Ettehadi, our two top research engineers for their outstanding work at making magicplan-AI happen. It is their achievement first.<br><br>I also want to thank Sylvain Laroche from the <a href="https://www.nrc-cnrc.gc.ca/eng/">National Research Council Canada</a> for the trust he has always demonstrated in Sensopia capabilities. The NRCC has helped us at critical stages of the company over the years, allowing our small structure to achieve ambitious projects while mitigating the financial risks.<br><br>Finally, our gratitude goes to Mike Pieper (<a href="https://mila.quebec/en/">MILA R&amp;D and Technological Transfer Team</a>) for all the good advices he gave us. That made the difference at the end.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div><amp-analytics type="gtag"><script type="application/json">{
+  "vars": {
+    "gtag_id": "G-Z9HSFLLP25",
+      "config": {
+      "G-Z9HSFLLP25": {
+        "groups": "default"
+      }
+    }
+  }
+}</script></amp-analytics></span>
+        </div>
+        <div class="full-link">
+          <a href="embedding-a-deep-learning-feature-into-a-smartphone.html">View full post</a>
+        </div>
+      </div>
+    </div>
+    
+    <amp-pixel src="https://track.hubspot.com/__ptq.gif?cd=SCREEN_COLOR_DEPTH-bit&cs=DOCUMENT_CHARSET&ln=BROWSER_LANGUAGE&sd=AVAILABLE_SCREEN_WIDTHxAVAILABLE_SCREEN_HEIGHT&v=1.1&iaa=1&k=1&ccu=CANONICAL_URL&r=DOCUMENT_REFERRER&ct=blog-post&t=Embedding+a+deep+learning+feature+into+a+smartphone&pi=28434545572&a=6852598&nc=true&cgi=24311918256&lvi=28434545572&pu=https%3A%2F%2Fblog.magicplan.app%2Fembedding-a-deep-learning-feature-into-a-smartphone&lvc=en&vi=CLIENT_ID(hubspotutk)&ai=CLIENT_ID(amputk)">
+    </amp-pixel>
+    
+  </body>
+</html>

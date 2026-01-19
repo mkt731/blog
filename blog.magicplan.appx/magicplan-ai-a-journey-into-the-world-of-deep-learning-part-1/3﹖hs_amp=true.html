@@ -1,0 +1,245 @@
+<!doctype html>
+<html amp lang="en" >
+  <head>
+    <meta charset="utf-8">
+    <title>magicplan-AI, a journey into the world of Deep Learning (Part 1/3)</title>
+    <link rel="canonical" href="3.html" />
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+
+    <meta name="author" content="Pierre Pontevia">
+
+    <meta name="description" content="Learn the practical steps necessary to take a Computer Vision feature out of the lab and embed it in an app used by millions of smartphone owners.">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+    <meta name="generator" content="HubSpot">
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "magicplan-AI, a journey into the wonderful world of Deep Learning (Part 1/3)",
+        "datePublished": "2018-08-21T16:00:00Z",
+        "dateModified": "2026-01-13T14:27:16.890Z",
+        "mainEntityOfPage": "https://blog.magicplan.app/magicplan-ai-a-journey-into-the-world-of-deep-learning-part-1/3",
+        "author": {
+          "@type": "Person",
+          "name": "Pierre Pontevia"
+        },
+        "image": {
+         "@type": "ImageObject",
+        
+          
+          "width": 1500,
+          
+          
+          "height": 750,
+          
+          "url": "https://cdn2.hubspot.net/hubfs/6852598/image-classification.jpg"
+        
+        },
+        "publisher" : {
+          "@type": "Organization",
+          "logo": {
+            "@type": "ImageObject",
+            
+            "url": "/hs/hsstatic/content_shared_assets/static-1.4092/img/default-amp-logo.png",
+            "width": 60,
+            "height": 60
+            
+          },
+          "name": "Blog | magicplan"
+        }
+      }
+    </script>
+    <script async custom-element="amp-analytics" src="../../cdn.ampproject.org/v0/amp-analytics-0.1.js"></script><script async custom-element="amp-youtube" src="../../cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>
+    <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
+    <noscript>
+      <style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style>
+    </noscript>
+  <style amp-custom>body {
+        color: #404040;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .hs-page-width-normal {
+        box-sizing: content-box;
+        margin: 0 auto;
+        padding: 0 5vw 5vw;
+      }
+
+      .info {
+        font-size: 14px
+      }
+
+      h1 {
+        color: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 26px;
+        line-height: 1.5;
+        font-weight: 600;
+      }
+
+      h1 a {
+        color: #404040;
+      }
+
+      h2 {
+        color: #404040;
+        font-size: 22px;
+        line-height: 38px;
+      }
+
+      a {
+        color: #416bb3;
+        text-decoration: none;
+      }
+
+      .logo-header-text {
+        color: #1e1e1e;
+        font-size: 36px;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        line-height: 2.0;
+        font-weight: bold;
+        vertical-align: text-bottom;
+      }
+
+      .hs-page-width-normal {
+        padding: 5vw;
+      }
+
+      .iframe-placeholder {
+        background-color: #bbb;
+      }
+
+      .header-banner {
+        padding: 3vw 1vw;
+        border-color: #dcdcdc;
+        border-bottom-style: solid;
+        border-bottom-width: thin;
+        background-color: #ffffff;
+        color: #1e1e1e;
+        text-align: center;
+      }
+
+      .full-link {
+        text-align: center;
+      }
+
+      .full-link a {
+        border: 1px solid #dcdcdc;
+        background-color: transparent;
+        color: #416bb3;
+        cursor: pointer;
+        display: block;
+        font-size: 14px;
+        line-height: 18px;
+        margin: 0 auto;
+        max-width: 200px;
+        padding: 11px 16px;
+        text-decoration: none;
+        width: 50%;
+      }
+
+    </style>
+    <script async src="../../cdn.ampproject.org/v0.js"></script>
+  </head>
+  <body>
+    <div class="row-fluid">
+      <div class="header-banner">
+        <a class="blog-link" href="../index.html">
+        
+          <span class="logo-header-text">Blog | magicplan</span>
+         </a>
+      </div>  
+      <div class="hs-page-width-normal">
+        <div class="post-header">
+          <h1><a href="3.html">magicplan-AI, a journey into the world of Deep Learning (Part 1/3)</a></h1>
+        </div>
+        <div class="info">
+          <span> Written by <a class="author-link" href="../author/pierre-pontevia.html">Pierre Pontevia</a> | Aug 21, 2018 </span>
+        </div>
+        <div class="blog-section">
+          <span><p>Computer vision is undergoing a spectacular revolution thanks to AI advances, particularly in Deep Learning. Every day, a new article shows capabilities you could not imagine 5 years ago. Whether it comes from the GAFA teams or from the top labs’ spinoffs, it looks like AI for image understanding is making its way in the enterprise.<br>But what does this mean for a small company with more classical computer vision at the core of its product? <br>What does it take to do the big dive into Deep Learning? How robust is this new approach to production requirements such as accuracy and speed on a smartphone app?</p>
+
+<p>My name is Pierre Pontevia. I am a founder and Chief Research Officer for <a href="https://www.magicplan.app" rel="noopener" target="_blank">magicplan</a>. Today I would like to share with you our journey toward implementing a Deep Learning based feature into our app.</p>
+<p>In this article, we will not discuss the Singularity, nor beating any Go master or the latest breakthroughs in Generative Networks. We will instead share the practical steps necessary for a team of engineers to take a Deep Learning feature out of the “lab” and embed it in an app used by millions of smartphone owners.</p>
+<h2>Quick introduction to magicplan</h2>
+<p>magicplan is an <a href="https://apps.apple.com/ca/app/magicplan/id427424432" rel="noopener" target="_blank">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.sensopia.magicplan&amp;hl=en_CA" rel="noopener" target="_blank">Android</a> app allowing anybody to create a floor plan of his home in a matter of minutes and is as simple as taking a picture.</p>
+<div class="hs-responsive-embed-wrapper hs-responsive-embed">
+<div class="hs-responsive-embed-inner-wrapper"><amp-youtube class="hs-responsive-embed-iframe hs-fullwidth-embed" width="480" height="270" data-videoid="CJelw951mtM" layout="responsive"></amp-youtube></div>
+</div>
+<p>With more than 16 million downloads, magicplan is the reference for floor plans and renovation apps.<br>From day one, our app implemented “computer vision” based reality capture and camera tracking capabilities making it one of the first apps to offer true AR experience on a smartphone.<br>But today, this is not enough and our customers are asking for the ability to extract more information during the capture process.<br>This is where Deep Learning enters the game, providing magicplan with a new dimension of room understanding, as illustrated in this video:</p>
+<div class="hs-responsive-embed-wrapper hs-responsive-embed">
+<div class="hs-responsive-embed-inner-wrapper"><amp-youtube class="hs-responsive-embed-iframe hs-fullwidth-embed" width="480" height="270" data-videoid="UgBFa6IMW60" layout="responsive"></amp-youtube></div>
+</div>
+<p>You can see how a user captures, in real-time, location and dimensions of the doors and windows of a room, literally only by taking pictures of them.<br>This is how it works: each time a user takes a shot of a wall, magicplan processes the taken picture with a special type of Deep Learning network that detects, locates and frames windows and doors present anywhere on the shot.&nbsp;<strong>The benefits in terms of convenience and time saving for the user are tremendous.</strong></p>
+<p><span>In this blog, we share our experience about what it took to make this video a reality. The story is split in 3 main parts, each describing a major stage of our approach:</span></p>
+<ul>
+<li>Developing a POC to assess feasibility,</li>
+<li>Iterating on data and model to reach acceptable performance,</li>
+<li>Embedding the feature into a smartphone.</li>
+</ul>
+<h2>Part 1 — Developing a POC to assess feasibility</h2>
+<p>As head of a small research team in a small startup, my first duty is to ensure we are working on something impactful on the product. That means we need to identify quickly and at a minimal cost whether a potential innovative technology is worth being investigated or not.</p>
+<p>A Proof of Concept (POC) is key to achieve this. By POC, we mean translating an approach / algorithm / solution described mostly in academic articles into some executable code that we will run to evaluate the performance of the algorithm under circumstances as close as possible to the end case we want to solve.</p>
+<p>Several factors helped us to really quickly develop and evaluate the POC:</p>
+<ul>
+<li>Almost all the tools and frameworks used to perform Deep Learning are open-source, lowering significantly the barrier of accessing a professional / reliable environment,</li>
+<li>The academic world is very active in the field of “Deep Learning for Computer Vision” and researchers share what they develop with the community, simplifying drastically the work required to translate an idea into a code,</li>
+<li>The GAFAs have done a tremendous job of structuring and sharing the most popular Deep Learning models with the AI community, accelerating the task of testing a particularly popular model on a specific sub-domain,</li>
+<li>Data is key in Deep Learning. Fortunately, there are some large and free annotated databases available on the Internet for training models,</li>
+<li>Deep Learning is computation-intensive. The good news is that&nbsp;Deep Learning hardware is getting cheaper.As an alternative, you can start using GPU on the cloud and avoid investments at the beginning (when you are not sure how promising the idea is).</li>
+</ul>
+<p>Helped by these facilitators, we structured the POC in 4 main steps:</p>
+<ul>
+<li>identifying the field of academic research covering our needs,</li>
+<li>getting familiar with the most popular Deep Learning framework,</li>
+<li>leveraging on-the-shell pre-trained relevant models from the model zoos available on the internet,</li>
+<li>testing them on our specific challenge: the capturing of doors and windows.</li>
+</ul>
+<h3>The academic research field</h3>
+<p>In our case, it was easy to identify ‘object detection (or localisation)’ as the research domain we wanted to dig in. Interestingly, ‘object localisation’ is just the second level in the scale of complexity of what you can understand in an image as described in the table below.</p>
+<p><amp-img src="https://blog.magicplan.app/hs-fs/hubfs/image-classification.jpg?width=943&amp;name=image-classification.jpg" alt="image-classification" width="943.0" srcset="https://blog.magicplan.app/hs-fs/hubfs/image-classification.jpg?width=472&amp;name=image-classification.jpg 472w, https://blog.magicplan.app/hs-fs/hubfs/image-classification.jpg?width=943&amp;name=image-classification.jpg 943w, https://blog.magicplan.app/hs-fs/hubfs/image-classification.jpg?width=1415&amp;name=image-classification.jpg 1415w, https://blog.magicplan.app/hs-fs/hubfs/image-classification.jpg?width=1886&amp;name=image-classification.jpg 1886w, https://blog.magicplan.app/hs-fs/hubfs/image-classification.jpg?width=2358&amp;name=image-classification.jpg 2358w, https://blog.magicplan.app/hs-fs/hubfs/image-classification.jpg?width=2829&amp;name=image-classification.jpg 2829w" height="471.0" layout="responsive"></amp-img></p>
+<h3>Deep Learning frameworks</h3>
+<p><a href="https://www.tensorflow.org" rel="noopener" target="_blank">TensorFlow</a> (owned by Google) is the most used Deep Learning framework today. That means there is a high chance any work described in an article has been implemented or reproduced using TensorFlow. As a side note on the framework selection, popularity is an important criterion but not the only one. Ease of use and/or maturity in production tools are also important.</p>
+<h3>Accessing pre-trained models</h3>
+<p>The TensorFlow team maintains a Model Zoo in an additional repository. There you can find multiple python modules offering APIs to implement the most popular Deep Learning models, including object detection models. These models come with pre-trained configurations. The training has been done on available data sets such as COCO. That saved us time and developments in the early stages of the evaluation.</p>
+<p>The ‘object detection’ implementation in the library offers the ability to use ‘Transfer Learning’ through fine-tuning. In this approach, you start with an existing model, pre-trained on millions of images (such as <a href="http://cocodataset.org/#home" rel="noopener" target="_blank">COCO</a> dataset), and you re-train on a smaller set of images (a couple hundreds images are enough for early testing) of your sub-domain (windows and doors pictures taken from the interiors in our case).</p>
+<p>This approach saved us the burden of two significant challenges during the POC:</p>
+<ul>
+<li>the fact that usually, deep learning needs TONS of data in order to generalise correctly on a given problem. And it is quite unlikely that you have this volume of data available at the beginning of your investigation,</li>
+<li>the fact that training on millions of images takes a lot of time (and money) if you do not have the proper hardware resources at hand. This is likely when you are a beginner in the world of Deep Learning.</li>
+</ul>
+<p>The challenge of finding several thousands of already annotated images of doors and windows was overcome by the availability of the ImageNet training dataset.</p>
+<p>ImageNet offers access to more than 16 millions images indexed with a semantic tree of over 35 000 different categories. By just selecting the images containing the keywords ‘door’ or ‘window’, we were able to gather around 3500 images, enough to do a proper “Transfer Learning” based training.</p>
+<h3>Testing on our use case</h3>
+<p>Keeping in mind the real-time constraints of the magicplan capture scenario, we chose to start with a simple and popular model called “SSD Inception V2” (more details in next part), to see how well it was at dealing with the task.</p>
+<p>We re-trained the model with 3300 images split into a training dataset and a validation dataset as recommended for a proper training. The remaining 200 images were used as a test set to measure the progress of our different iterations.</p>
+<p>In a matter of weeks, we were able to achieve a first acceptable level of performance with the trained model. Far from being perfect, the results were good enough to take the decision of investing more time and resources into the Deep Learning based object detection for windows and doors.</p>
+<h3>Lessons learnt</h3>
+<p>The main lesson of this first stage is that, when it comes to implementing features relying on validated Deep Learning techniques (such as object detection), you can and should use all the existing Deep Learning resources available on the Internet to maximise the efficiency of developing and testing your prototype.</p>
+<p>That said, it is one thing to have a workable prototype showing the potential of the approach. It is another thing to make it part of an app downloaded by millions of users every day.</p>
+<h2>Coming next</h2>
+<p>In part 2 of 3, we will describe more in detail the work required to move from a prototype to a usable feature in term of performance.</p><amp-analytics type="gtag"><script type="application/json">{
+  "vars": {
+    "gtag_id": "G-Z9HSFLLP25",
+      "config": {
+      "G-Z9HSFLLP25": {
+        "groups": "default"
+      }
+    }
+  }
+}</script></amp-analytics></span>
+        </div>
+        <div class="full-link">
+          <a href="3.html">View full post</a>
+        </div>
+      </div>
+    </div>
+    
+    <amp-pixel src="https://track.hubspot.com/__ptq.gif?cd=SCREEN_COLOR_DEPTH-bit&cs=DOCUMENT_CHARSET&ln=BROWSER_LANGUAGE&sd=AVAILABLE_SCREEN_WIDTHxAVAILABLE_SCREEN_HEIGHT&v=1.1&iaa=1&k=1&ccu=CANONICAL_URL&r=DOCUMENT_REFERRER&ct=blog-post&t=magicplan-AI%2C+a+journey+into+the+world+of+Deep+Learning+%28Part+1%2F3%29&pi=28422111358&a=6852598&nc=true&cgi=24311918256&lvi=28422111358&pu=https%3A%2F%2Fblog.magicplan.app%2Fmagicplan-ai-a-journey-into-the-world-of-deep-learning-part-1%2F3&lvc=en&vi=CLIENT_ID(hubspotutk)&ai=CLIENT_ID(amputk)">
+    </amp-pixel>
+    
+  </body>
+</html>

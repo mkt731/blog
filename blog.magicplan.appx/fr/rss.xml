@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+  <channel>
+    <title>Blog</title>
+    <link>https://blog.magicplan.app/fr</link>
+    <description>Follow the magicplan blog to learn about new product features,  tips &amp; tricks, best practices, and the latest in construction technology.</description>
+    <language>fr</language>
+    <pubDate>Mon, 19 Jan 2026 06:46:46 GMT</pubDate>
+    <dc:date>2026-01-19T06:46:46Z</dc:date>
+    <dc:language>fr</dc:language>
+  </channel>
+</rss>
